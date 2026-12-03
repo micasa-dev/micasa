@@ -24,7 +24,7 @@ require (
 	github.com/itchyny/gojq v0.12.20
 	github.com/lrstanley/bubblezone/v2 v2.0.1
 	github.com/mark3labs/mcp-go v1.5.0
-	github.com/mozilla-ai/any-llm-go v0.9.0
+	github.com/mozilla-ai/any-llm-go v0.10.0
 	github.com/nyaruka/phonenumbers/v2 v2.0.17
 	github.com/oklog/ulid/v2 v2.1.2
 	github.com/rivo/uniseg v0.4.8-0.20261110175422-3a370411ca06
