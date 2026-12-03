@@ -115,7 +115,8 @@ func TestHouseFieldDefGetSet(t *testing.T) {
 	for _, d := range defs {
 		val := d.get(m.house, m.cur, m.unitSystem)
 		// Write through ptr, verify it sticks.
-		*d.ptr(fd) = val
+		ptr := d.ptr(fd)
+		*ptr = val
 		assert.Equal(t, val, *d.ptr(fd), "ptr round-trip failed for %s", d.key)
 	}
 }

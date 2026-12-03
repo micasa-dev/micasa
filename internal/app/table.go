@@ -41,6 +41,7 @@ func visibleProjection(tab *Tab) (
 	visToFull []int,
 ) {
 	fullToVis := make(map[int]int, len(tab.Specs))
+	visToFull = make([]int, 0, len(tab.Specs))
 	for i, spec := range tab.Specs {
 		if spec.HideOrder > 0 {
 			continue

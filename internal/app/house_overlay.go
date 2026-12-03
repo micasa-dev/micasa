@@ -232,7 +232,8 @@ func (m *Model) houseOverlaySubmitEdit() {
 		return
 	}
 	val := strings.TrimSpace(s.input.Value())
-	*def.ptr(s.formData) = val
+	ptr := def.ptr(s.formData)
+	*ptr = val
 
 	if def.validate != nil {
 		if err := def.validate(val); err != nil {

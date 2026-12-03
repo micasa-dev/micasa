@@ -153,7 +153,7 @@ func (ex *extractionLogState) closeShadowDB() {
 
 // activeSteps returns the ordered list of steps that are shown.
 func (ex *extractionLogState) activeSteps() []extractionStep {
-	var steps []extractionStep
+	steps := make([]extractionStep, 0, 3)
 	if ex.hasText {
 		steps = append(steps, stepText)
 	}

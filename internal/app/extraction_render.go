@@ -236,7 +236,12 @@ func (m *Model) buildExtractionPipelineOverlay(
 		if len(ex.previewGroups) > 1 {
 			hints = append(hints, m.helpItem(keyB+"/"+keyF, "tabs"))
 		}
-		hints = append(hints, m.helpItem(keyA, "accept"), m.helpItem(keyX, "back"), m.helpItem(keyEsc, "discard"))
+		hints = append(
+			hints,
+			m.helpItem(keyA, "accept"),
+			m.helpItem(keyX, "back"),
+			m.helpItem(keyEsc, "discard"),
+		)
 	} else {
 		hints = append(hints, m.helpItem(keyJ+"/"+keyK, "navigate"))
 		cursorStatus := ex.Steps[ex.cursorStep()].Status
@@ -252,7 +257,12 @@ func (m *Model) buildExtractionPipelineOverlay(
 				hints = append(hints, m.helpItem(keyT, label))
 			}
 			if hasOps {
-				hints = append(hints, m.helpItem(keyA, "accept"), m.helpItem(keyX, "explore"), m.helpItem(keyEsc, "discard"))
+				hints = append(
+					hints,
+					m.helpItem(keyA, "accept"),
+					m.helpItem(keyX, "explore"),
+					m.helpItem(keyEsc, "discard"),
+				)
 			} else {
 				hints = append(hints, m.helpItem(keyA, "accept"), m.helpItem(keyEsc, "discard"))
 			}
@@ -572,7 +582,9 @@ func (m *Model) renderExtractionStep(
 					if isTerminal {
 						b.WriteString(m.renderPageRatio(ts.Count, ex.extractedPages, ex.docPages))
 					} else {
-						b.WriteString(dim.Render(fmt.Sprintf("%d/%d pp", ts.Count, ex.extractedPages)))
+						b.WriteString(
+							dim.Render(fmt.Sprintf("%d/%d pp", ts.Count, ex.extractedPages)),
+						)
 					}
 				}
 			}
@@ -906,7 +918,9 @@ func groupOperationsByTable(ops []extract.Operation, cur locale.Currency) []prev
 
 	result := make([]previewTableGroup, 0, len(order))
 	for _, tbl := range order {
-		result = append(result, *groups[tbl])
+		if g := groups[tbl]; g != nil {
+			result = append(result, *g)
+		}
 	}
 	return result
 }
