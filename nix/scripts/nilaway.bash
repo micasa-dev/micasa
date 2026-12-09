@@ -7,7 +7,7 @@
 set -euo pipefail
 
 # renovate: datasource=go depName=go.uber.org/nilaway
-nilaway_version=v0.0.0-20261202182446-ebc0be1f5d12
+nilaway_version=v0.0.0-20261207123437-be94db5d41cc
 
 exec go run "go.uber.org/nilaway/cmd/nilaway@${nilaway_version}" \
   -include-pkgs "github.com/micasa-dev/micasa" \
