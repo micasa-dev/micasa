@@ -14,7 +14,7 @@ buildGoModule {
   inherit pname version;
   src = gitignoreSource ../.;
   subPackages = [ "cmd/micasa" ];
-  vendorHash = "sha256-SXFfd2NLPOBcaV/lgSccpv69cikbWFIMQFphIrPhhaI=";
+  vendorHash = "sha256-e7VWzYvw3BXrtFf0vwBD5XI3oc05bnn/jVuAzy3o4tA=";
   env.CGO_ENABLED = 0;
   preCheck = ''
     export HOME="$(mktemp -d)"
